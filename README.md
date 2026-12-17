@@ -63,8 +63,7 @@ The layout is responsive; on phones the sidebar becomes a bottom navigation bar.
 npm run install:all          # or: npm --prefix server install && npm --prefix client install
 
 # 2. Configure the backend
-cp server/.env.example server/.env
-#    then edit server/.env (see "Environment variables" below)
+# Create server/.env with the variables listed below
 
 # 3. (Optional) load demo data
 npm run seed
@@ -96,7 +95,7 @@ These are demo-only credentials created by the seed script. Never use them in a 
 
 ## Environment variables
 
-**`server/.env`** (copy from `server/.env.example`; this file is git-ignored)
+**`server/.env`** (create this file locally; it is git-ignored)
 
 | Variable | Required | Description |
 | --- | --- | --- |
@@ -107,7 +106,7 @@ These are demo-only credentials created by the seed script. Never use them in a 
 | `PORT` | no | API port, default `5000` |
 | `NODE_ENV` | no | `development`, `test` or `production` |
 
-**`client/.env`** (optional)
+**`client/.env`** (optional, create only if needed)
 
 | Variable | Description |
 | --- | --- |
