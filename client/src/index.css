@@ -1,0 +1,134 @@
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/dm-sans';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: 246 248 247;
+  --surface: 255 255 254;
+  --surface-2: 239 243 242;
+  --line: 206 219 216;
+  --ink: 20 42 42;
+  --ink-soft: 91 112 108;
+  --accent: 18 128 132;
+  --accent-soft: 211 238 236;
+  --danger: 190 68 68;
+  --warn: 178 125 45;
+  --ok: 47 137 94;
+  --side: 17 49 48;
+  --side-ink: 181 205 201;
+}
+
+.dark {
+  --canvas: 15 20 17;
+  --surface: 21 28 24;
+  --surface-2: 28 36 31;
+  --line: 47 58 51;
+  --ink: 231 236 233;
+  --ink-soft: 157 168 161;
+  --accent: 91 175 151;
+  --accent-soft: 31 67 56;
+  --danger: 232 135 135;
+  --warn: 221 176 104;
+  --ok: 105 190 145;
+  --side: 11 16 13;
+  --side-ink: 170 184 176;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-canvas;
+  }
+  ::selection {
+    background: rgb(var(--accent) / 0.25);
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-lg border border-line bg-surface;
+  }
+  .auth-glass {
+    background: rgb(var(--surface) / 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  .input {
+    @apply w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-[15px] text-ink placeholder:text-ink-soft/70 transition-colors;
+    @apply hover:border-ink-soft/50 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30;
+  }
+  .input-error {
+    @apply border-danger focus:border-danger focus:ring-danger/25;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-[15px] font-medium transition-colors;
+    @apply disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-white hover:brightness-110 active:brightness-95;
+  }
+  .dark .btn-primary {
+    @apply text-[#0A0D1C];
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-surface text-ink hover:bg-surface-2;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white hover:brightness-110;
+  }
+  .dark .btn-danger {
+    @apply text-[#1B0709];
+  }
+  .icon-btn {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink;
+  }
+}
+
+/* The one orchestrated moment: the progress ring fills when the overview loads. */
+.ring-arc {
+  transition: stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Task check animation answers the click that completes a task. */
+@keyframes check-pop {
+  0% { transform: scale(0.7); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+.check-pop {
+  animation: check-pop 220ms ease-out;
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.dialog-in {
+  animation: dialog-in 160ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-arc,
+  .check-pop,
+  .dialog-in {
+    transition: none;
+    animation: none;
+  }
+}
