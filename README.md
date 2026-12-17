@@ -32,6 +32,20 @@ The layout is responsive; on phones the sidebar becomes a bottom navigation bar.
 | Database | MongoDB |
 | Tests / CI | Node's built-in test runner + supertest, GitHub Actions |
 
+## Code0 AI Development Experience
+
+The [Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) was used as a development assistant throughout the project. Code0 helped speed up implementation and debugging, while the generated suggestions were reviewed and verified through the application code, API tests, builds and browser testing.
+
+| Development activity | How Code0 helped | Independent verification and final outcome |
+| --- | --- | --- |
+| Application structure | Used Code0 to understand the MERN project layout and suggest a structured split between React pages/components, Express routes, middleware, models and MongoDB configuration. | Reviewed the complete folder structure, dependency boundaries and import paths. Confirmed both frontend and backend run and build correctly. |
+| Authentication and password UX | Used Code0 when designing login, registration and password-change flows, including password visibility controls and session handling. | Tested registration, login, invalid credentials, password updates, logout and protected routes with browser interactions and API tests. |
+| Task CRUD and completion workflow | Used Code0 to trace task creation, editing, deletion and complete/reopen behavior across React state and Express APIs. | Fixed and tested task identifiers, verified MongoDB persistence after reload and confirmed private-task ownership in API integration tests. |
+| UI refinement and debugging | Used Code0 to review the dashboard, task screens, responsive layout, color system and form styling, and to identify rendering or build errors. | Ran the production frontend build, inspected desktop/mobile layouts in the browser and removed the identified compile and React key warnings. |
+| Testing and final debugging | Used Code0 to review API test coverage for authentication, validation, task privacy, pagination and profile changes. | Ran the complete Node integration suite and confirmed all major workflows pass; no major known runtime blockers remain. |
+
+Code0 was used as a productivity and debugging aid. It did not replace project-level decisions: API behavior, database ownership rules, validation, test results and final UI changes were independently reviewed before they were accepted.
+
 ## Project structure
 
 ```
