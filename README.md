@@ -1,6 +1,6 @@
 # Dayline: a private, multi-user to-do app
 
-Dayline is a personal task manager where every person signs in to their own account and can only ever see and change **their own** tasks. It is built with **React**, **Node.js/Express** and **MongoDB** for the GetFly Technologies internship assignment.
+Dayline is a personal task manager where every person signs in to their own account and can only ever see and change **their own** tasks. It is built with **React**, **Node.js/Express** and **MongoDB** 
 
 | Overview | Tasks |
 | --- | --- |
